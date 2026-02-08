@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Decide por mí
 
-## Getting Started
+PWA minimalista y premium para tomar decisiones rápidas. Funciona offline, es instalable y guarda todo localmente.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- PWA con `next-pwa`
+- Tailwind CSS
+- Sin backend (todo local)
+
+## Features
+
+- Creador de opciones con edición inline
+- Ruleta con animación y sonido opcional
+- Presets rápidos (Qué comer, Qué hacer, Sí/No)
+- Historial (máx 30)
+- Compartir con Web Share API o copiar al portapapeles
+- Soporte bilingüe ES/EN con selector en Ajustes
+- Persistencia en `localStorage`
+
+## Scripts
 
 ```bash
+npm i
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build && npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Notas:
+- `dev` usa `webpack` para compatibilidad con `next-pwa`.
+- El service worker se activa en producción (`build` + `start`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estructura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx` UI principal
+- `src/app/layout.tsx` metadata/manifest
+- `src/lib/storage.ts` helpers tipados de persistencia
+- `src/components/*` componentes UI
 
-## Learn More
+## PWA
 
-To learn more about Next.js, take a look at the following resources:
+- Manifest en `public/manifest.json`
+- Iconos en `public/icons/icon-192.png` y `public/icons/icon-512.png`
+- Service worker generado en `public/sw.js`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Accesibilidad
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Navegación por teclado
+- Estados disabled claros
+- Mensajes de error simples
+- Sonido opcional
 
-## Deploy on Vercel
+## Idiomas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Español y English
+- Cambia desde Ajustes
+- Se guarda en preferencias locales
